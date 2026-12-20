@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------ */
+/* PopCorn design tokens — Netflix-inspired dark theme (Tailwind v4)  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-brand: #e50914;
+  --color-brand-hover: #f6121d;
+  --color-brand-dark: #b20710;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: #141414;
+  --color-surface: #181818;
+  --color-surface-2: #232323;
+  --color-elevated: #2f2f2f;
+  --color-border: #333333;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-foreground: #ffffff;
+  --color-muted: #b3b3b3;
+  --color-subtle: #808080;
+
+  --color-success: #46d369;
+  --color-warning: #f5c518;
+
+  --font-sans:
+    "Netflix Sans", "Helvetica Neue", Helvetica, "Segoe UI", Roboto, Ubuntu, Arial, sans-serif;
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, "Helvetica Neue", sans-serif;
+
+  --shadow-card: 0 10px 30px -10px rgb(0 0 0 / 0.9);
+  --shadow-glow: 0 0 40px -8px rgb(229 9 20 / 0.6);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -400px 0;
+    }
+    100% {
+      background-position: 400px 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+
+  /* Netflix-like thin scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-elevated;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility hero-vignette {
+  background:
+    linear-gradient(to top, var(--color-background) 0%, transparent 45%),
+    linear-gradient(to right, rgb(0 0 0 / 0.85) 0%, rgb(0 0 0 / 0.35) 45%, transparent 75%);
+}
+
+@utility skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 0px,
+    var(--color-elevated) 80px,
+    var(--color-surface-2) 160px
+  );
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+@utility text-shadow {
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.6);
 }
